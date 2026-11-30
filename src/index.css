@@ -81,7 +81,7 @@ input[type="text"], input[type="number"], input[type="password"], textarea, sele
 }
 textarea {
     resize: none;
-    min-width: 30rem;
+    min-width: 20rem;
     max-width: 50rem;
 }
 input, textarea, button, select {
@@ -288,7 +288,7 @@ header  {
     width: 100%;
     height: calc(100dvh - 16.7rem);
     @media (max-width: 50rem) {
-        flex-direction: column;
+        flex-direction: column-reverse;
         justify-content: flex-start;
         align-items: center;
         gap: 1rem;
@@ -420,7 +420,7 @@ header  {
     flex: 1;
     min-width: 20rem;
     @media (max-width: 50rem) {
-        height: calc(100dvh - 9.4rem) !important;
+        height: calc(100vh - 9.4rem) !important;
     }
     .list_sort {
         display: flex;
@@ -574,7 +574,7 @@ header  {
 }
 
 .inventory_register {
-    min-width: 34rem;
+    min-width: 30rem;
     form {
         display: flex;
         flex-direction: column;
