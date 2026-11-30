@@ -96,6 +96,7 @@ function App() {
                             inventoryList={inventoryList} isLoading={isLoading}
                             sort={sort}
                             onSortChange={handleSortChange}
+                            onRestored={refreshInventory}
                         />
 
                         {isOpenForm && <InventoryEditor mode={"create"} onClose={()=>setIsOpenForm(false)} onSuccess={refreshInventory}/>}

@@ -1,7 +1,7 @@
 import {Bounce, toast} from "react-toastify";
 
 // basic toast
-export const showToast = (message: string) => {
+export const showToast = (message: string, containerId?: string) => {
     return toast.success(message, {
         position: 'top-center',
         autoClose: 3000,
@@ -12,6 +12,7 @@ export const showToast = (message: string) => {
         progress: undefined,
         theme: 'colored',
         transition: Bounce,
+        containerId,
     })
 }
 

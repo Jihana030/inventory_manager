@@ -2,7 +2,7 @@ import Inventory from "./Inventory.tsx";
 import type {InventoryType} from "../types/InventoryType.ts";
 import backBg from  "../assets/back_bg.png";
 import type {SortType} from "../types/SortType.ts";
-import {useRef} from "react";
+import {useRef, useState} from "react";
 import InventoryTrash from "./InventoryTrash.tsx";
 
 type Props = {
@@ -12,10 +12,17 @@ type Props = {
     isLoading: boolean;
     sort: SortType;
     onSortChange:(sort:SortType)=>void;
+    onRestored: ()=>Promise<void>;
 };
 
-export default function InventoryList({onAdd, onDetail, inventoryList, isLoading, sort, onSortChange}:Props) {
+export default function InventoryList({onAdd, onDetail, inventoryList, isLoading, sort, onSortChange,onRestored}:Props) {
   const trashDialog = useRef<HTMLDialogElement>(null);
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
+
+  function openTrash(){
+    trashDialog.current?.showModal();
+    setIsTrashOpen(true);
+  }
 
     return (
         <div className="inventory_list">
@@ -31,7 +38,7 @@ export default function InventoryList({onAdd, onDetail, inventoryList, isLoading
                     </div>
                 </div>
               <div className="side_menu_box">
-                <div className="side_menu" onClick={()=>trashDialog.current?.showModal()}>
+                <div className="side_menu" onClick={()=>openTrash()}>
                   <span className="material-symbols-rounded" title="휴지통">delete</span>
                 </div>
                 <div className="side_menu" onClick={onAdd}>
@@ -58,7 +65,7 @@ export default function InventoryList({onAdd, onDetail, inventoryList, isLoading
                     ))
                 )}
             </div>
-          <InventoryTrash ref={trashDialog}/>
+          <InventoryTrash ref={trashDialog} isOpen={isTrashOpen} onClose={()=>setIsTrashOpen(false)} onRestored={onRestored}/>
         </div>
     )
 }

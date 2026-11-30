@@ -8,4 +8,5 @@ export type InventoryType = {
     safe_count: number;
     current_buy: string;
     memo: string;
+    deleted_at?: string | null;
 };

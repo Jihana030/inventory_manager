@@ -683,7 +683,7 @@ dialog {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(36rem, calc(100% - 3.2rem));
+  width: min(calc(100% - 3.2rem), fit-content);
   max-width: 85dvw;
   max-height: 85dvh;
   border: none;
@@ -767,7 +767,7 @@ dialog::backdrop {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 2rem;
   background: var(--white);
   width: 100%;
   .trash_item_info {
@@ -795,5 +795,12 @@ dialog::backdrop {
         color: var(--font-gray);
       }
     }
+  }
+  .trash_btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
   }
 }
