@@ -43,6 +43,16 @@ function App() {
         }
     }
 
+    function scroltoTop(){
+      if (!window.matchMedia('(max-width: 50rem)').matches) return;
+      requestAnimationFrame(()=>{
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      })
+    }
+
     const handleSortChange = async (sort:SortType)=>{
         setSort(sort);
         await getInventory(sort, keyword);
@@ -88,10 +98,12 @@ function App() {
                         <InventoryList
                             onAdd={()=> {
                                 setIsOpenForm(true);
+                                scroltoTop();
                             }}
                             onDetail={(item)=> {
                                 setSelectedInventory(item);
                                 setIsOpenDetail(true);
+                                scroltoTop();
                             }}
                             inventoryList={inventoryList} isLoading={isLoading}
                             sort={sort}
